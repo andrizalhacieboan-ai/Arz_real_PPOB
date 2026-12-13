@@ -1,0 +1,23 @@
+{
+  "name": "kilatpay",
+  "version": "2.0.0",
+  "description": "KilatPay REAL — PPOB dengan database Supabase & provider Atlantic-pedia",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node api/index.js",
+    "dev": "node --watch api/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "pg-mem": "^2.9.1"
+  }
+}
