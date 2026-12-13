@@ -171,9 +171,11 @@ async function upsertDevice(userId, ua, ip) {
   const p = parseUA(ua);
   const existing = await db.one('SELECT id FROM devices WHERE user_id = $1 AND ua_hash = $2', [userId, h]);
   if (existing) {
+    // Hanya $1 dan $2 yang dirujuk: parameter ekstra yang tidak dipakai membuat
+    // Postgres asli menolak parse ("could not determine data type of parameter").
     const row = await db.one(
-      'UPDATE devices SET last_seen = now(), ip = COALESCE($3, ip) WHERE id = $1 RETURNING *',
-      [existing.id, h, ip || null]
+      'UPDATE devices SET last_seen = now(), ip = COALESCE($2::text, ip) WHERE id = $1 RETURNING *',
+      [existing.id, ip || null]
     );
     return mapDevice(row);
   }
