@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · ArzPpob</title>
+  <meta name="theme-color" content="#0A1812">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="admin">
+  <div class="adm">
+    <header class="adm-top">
+      <span class="brand"><span class="brand-logo" data-ic="bolt"></span>Arz PPOB <em>Admin</em></span>
+      <div class="adm-top-actions">
+        <span class="adm-user" id="adm-user">…</span>
+        <a class="btn btn-outline btn-sm" href="/dashboard">Aplikasi</a>
+        <button class="btn btn-danger btn-sm" id="adm-logout">Keluar</button>
+      </div>
+    </header>
+
+    <div class="adm-body">
+      <nav class="adm-nav" id="adm-nav">
+        <button class="adm-navitem active" data-tab="stats"><span class="ic" data-ic="home"></span>Ringkasan</button>
+        <button class="adm-navitem" data-tab="users"><span class="ic" data-ic="user"></span>Pengguna</button>
+        <button class="adm-navitem" data-tab="orders"><span class="ic" data-ic="history"></span>Pesanan</button>
+        <button class="adm-navitem" data-tab="deposits"><span class="ic" data-ic="wallet"></span>Deposit</button>
+        <button class="adm-navitem" data-tab="products"><span class="ic" data-ic="ticket"></span>Produk</button>
+        <button class="adm-navitem" data-tab="announcements"><span class="ic" data-ic="megaphone"></span>Pengumuman</button>
+        <button class="adm-navitem" data-tab="logs"><span class="ic" data-ic="doc"></span>Log &amp; Audit</button>
+        <button class="adm-navitem" data-tab="settings"><span class="ic" data-ic="lock"></span>Pengaturan</button>
+      </nav>
+
+      <main class="adm-main">
+        <!-- Ringkasan -->
+        <section class="adm-tab" id="tab-stats">
+          <div class="adm-head"><h1>Ringkasan</h1><button class="btn btn-outline btn-sm" id="btn-reload-stats"><span class="ic" data-ic="refresh"></span>Muat ulang</button></div>
+          <div class="stat-grid" id="stat-cards"><div class="sk" style="height:92px"></div></div>
+          <div class="card adm-provider" id="provider-card"><div class="sk" style="height:70px"></div></div>
+        </section>
+
+        <!-- Pengguna -->
+        <section class="adm-tab" id="tab-users" hidden>
+          <div class="adm-head">
+            <h1>Pengguna</h1>
+            <div class="adm-tools">
+              <div class="search"><span class="ic" data-ic="search"></span><input id="u-q" placeholder="Cari nama, email, HP…"></div>
+            </div>
+          </div>
+          <div class="adm-table-wrap" id="u-table"><div class="sk" style="height:120px"></div></div>
+          <div class="adm-pager" id="u-pager"></div>
+        </section>
+
+        <!-- Pesanan -->
+        <section class="adm-tab" id="tab-orders" hidden>
+          <div class="adm-head">
+            <h1>Pesanan</h1>
+            <div class="adm-tools">
+              <select id="o-status" class="adm-select">
+                <option value="">Semua status</option>
+                <option value="processing">Diproses</option>
+                <option value="success">Berhasil</option>
+                <option value="failed">Gagal</option>
+                <option value="expired">Kedaluwarsa</option>
+              </select>
+              <div class="search"><span class="ic" data-ic="search"></span><input id="o-q" placeholder="Cari ref, tujuan, produk…"></div>
+            </div>
+          </div>
+          <div class="adm-table-wrap" id="o-table"><div class="sk" style="height:120px"></div></div>
+          <div class="adm-pager" id="o-pager"></div>
+        </section>
+
+        <!-- Deposit -->
+        <section class="adm-tab" id="tab-deposits" hidden>
+          <div class="adm-head">
+            <h1>Deposit</h1>
+            <div class="adm-tools">
+              <select id="d-status" class="adm-select">
+                <option value="pending">Menunggu verifikasi</option>
+                <option value="">Semua status</option>
+                <option value="success">Berhasil</option>
+                <option value="failed">Ditolak/Gagal</option>
+              </select>
+              <div class="search"><span class="ic" data-ic="search"></span><input id="d-q" placeholder="Cari ref / VA…"></div>
+            </div>
+          </div>
+          <div class="adm-table-wrap" id="d-table"><div class="sk" style="height:120px"></div></div>
+          <div class="adm-pager" id="d-pager"></div>
+        </section>
+
+        <!-- Produk -->
+        <section class="adm-tab" id="tab-products" hidden>
+          <div class="adm-head">
+            <h1>Produk</h1>
+            <div class="adm-tools">
+              <button class="btn btn-primary btn-sm" id="btn-sync-products"><span class="ic" data-ic="refresh"></span>Sinkron provider</button>
+              <button class="btn btn-outline btn-sm" id="btn-toggle-all">Tampilkan nonaktif</button>
+              <div class="search"><span class="ic" data-ic="search"></span><input id="p-q" placeholder="Cari produk / brand…"></div>
+            </div>
+          </div>
+          <p class="hint" id="p-count">—</p>
+          <div class="adm-table-wrap" id="p-table"><div class="sk" style="height:120px"></div></div>
+          <div class="adm-pager" id="p-pager"></div>
+        </section>
+
+        <!-- Pengumuman -->
+        <section class="adm-tab" id="tab-announcements" hidden>
+          <div class="adm-head">
+            <h1>Pengumuman</h1>
+            <button class="btn btn-primary btn-sm" id="btn-add-ann"><span class="ic" data-ic="plus"></span>Buat baru</button>
+          </div>
+          <div class="adm-table-wrap" id="a-table"><div class="sk" style="height:120px"></div></div>
+        </section>
+
+        <!-- Log & audit -->
+        <section class="adm-tab" id="tab-logs" hidden>
+          <div class="adm-head"><h1>Log &amp; Audit</h1><button class="btn btn-outline btn-sm" id="btn-reload-logs"><span class="ic" data-ic="refresh"></span>Muat ulang</button></div>
+          <h3 class="adm-sub">Webhook provider</h3>
+          <div class="adm-table-wrap" id="w-table"><div class="sk" style="height:80px"></div></div>
+          <h3 class="adm-sub">Aktivitas terbaru</h3>
+          <div class="adm-table-wrap" id="g-act"><div class="sk" style="height:80px"></div></div>
+        </section>
+
+        <!-- Pengaturan -->
+        <section class="adm-tab" id="tab-settings" hidden>
+          <div class="adm-head"><h1>Pengaturan</h1></div>
+          <div class="card">
+            <h2><span class="ic" data-ic="shield"></span>Provider Atlantic-pedia</h2>
+            <div class="field"><label for="s-api-key">API Key</label>
+              <div class="control"><input id="s-api-key" type="password" placeholder="ap_XXXX… (kosongkan bila tidak diubah)"></div>
+              <p class="hint" id="s-api-hint">—</p>
+            </div>
+            <div class="field"><label for="s-pin">PIN Transaksi 6 digit</label>
+              <div class="control"><input id="s-pin" type="password" placeholder="•••••• (kosongkan bila tidak diubah)"></div>
+              <p class="hint" id="s-pin-hint">—</p>
+            </div>
+            <div class="field"><label for="s-secret">Webhook Secret</label>
+              <div class="control"><input id="s-secret" type="password" placeholder="secret webhook (kosongkan bila tidak diubah)"></div>
+              <p class="hint" id="s-secret-hint">—</p>
+            </div>
+            <div class="field"><label>URL webhook untuk dashboard provider</label>
+              <div class="va-box"><b class="num" id="webhook-url">—</b><button class="link" id="btn-copy-wh">salin</button></div>
+            </div>
+            <button class="btn btn-ghost" id="btn-test-provider">Tes koneksi provider</button>
+          </div>
+          <div class="card">
+            <h2><span class="ic" data-ic="wallet"></span>Deposit</h2>
+            <div class="adm-grid2">
+              <div class="field"><label for="s-min">Minimum (Rp)</label><div class="control"><input id="s-min" inputmode="numeric"></div></div>
+              <div class="field"><label for="s-max">Maksimum (Rp)</label><div class="control"><input id="s-max" inputmode="numeric"></div></div>
+            </div>
+            <div class="field"><label for="s-presets">Preset nominal (pisah koma)</label>
+              <div class="control"><input id="s-presets" placeholder="10000, 50000, 100000"></div>
+            </div>
+            <div class="field"><label for="s-methods">Metode deposit (JSON)</label>
+              <textarea id="s-methods" rows="7" class="adm-area"></textarea>
+              <p class="hint">Array of { code, name, kind: "va"|"qris"|"ewallet", account, holder, hint }. Kosongkan account untuk menonaktifkan metode.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-save-settings">Simpan Pengaturan</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
