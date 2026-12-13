@@ -1,5 +1,5 @@
 'use strict';
-//  panel admin: kelola pengguna, pesanan, deposit, produk,
+// KilatPay REAL — panel admin: kelola pengguna, pesanan, deposit, produk,
 // pengumuman, log audit, dan pengaturan provider (semua lewat /api/admin/*).
 (function () {
   const el = (id) => document.getElementById(id);
@@ -500,7 +500,13 @@
         .el.querySelector('[data-act="close"]').addEventListener('click', function () { this.closest('.modal-mask').remove(); document.body.classList.remove('no-scroll'); });
       loadStats();
     } catch (e) {
-      KP.toast('Gagal: ' + e.message, 'error');
+      // Pesan provider bisa panjang (mis. panduan proteksi Cloudflare) → tampilkan di modal agar terbaca penuh.
+      KP.modal(`
+        <span class="modal-ic err"><span class="ic">${icon('close')}</span></span>
+        <h3 class="modal-title">Tes koneksi gagal</h3>
+        <p style="margin:0 4px 8px;font-size:13.5px;line-height:1.65;text-align:center">${KP.esc(e.message)}</p>
+        <div class="modal-actions"><button class="btn btn-primary" data-act="close">OK</button></div>`)
+        .el.querySelector('[data-act="close"]').addEventListener('click', function () { this.closest('.modal-mask').remove(); document.body.classList.remove('no-scroll'); });
     }
     btn.disabled = false;
     btn.textContent = 'Tes koneksi provider';
