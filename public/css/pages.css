@@ -1,5 +1,5 @@
 /* ============================================================
-    — CSS khusus halaman: history, deposit, profile, receipt
+   KilatPay â€” CSS khusus halaman: history, deposit, profile, receipt
    ============================================================ */
 
 /* ---------- Riwayat ---------- */
@@ -150,7 +150,7 @@
 }
 
 /* ============================================================
-   KilatPay REAL — tambahan komponen baru
+   KilatPay REAL â€” tambahan komponen baru
    ============================================================ */
 
 /* ---------- Beranda: pencarian + daftar produk ---------- */
@@ -213,6 +213,7 @@
   display: flex; align-items: center; justify-content: center;
 }
 .modal-ic.ok { background: var(--ok-bg); color: var(--ok); }
+.modal-ic.err { background: var(--bad-bg); color: var(--bad); }
 
 /* ---------- Tombol kecil ---------- */
 .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
