@@ -29,7 +29,7 @@ app.use(async (req, res, next) => {
     const i = p.indexOf('=');
     if (i > 0) req.cookies[p.slice(0, i).trim()] = decodeURIComponent(p.slice(i + 1).trim());
   });
-  const data = verifySession(req.cookies.kp_session, process.env.SESSION_SECRET || 'kilatpay-dev-secret');
+  const data = verifySession(req.cookies.kp_session, process.env.SESSION_SECRET);
   // getUser() async (SQL) — wajib await agar req.user berisi objek pengguna.
   req.user = data ? await store.getUser(data.uid) : null;
   next();
@@ -93,7 +93,7 @@ function start() {
   const port = Number(process.env.PORT || 3000);
   const mode = require('./lib/db.cjs').mode();
   app.listen(port, () => {
-    console.log(`⚡ KilatPay REAL berjalan di http://localhost:${port}`);
+    console.log(`ARZ REAL berjalan di http://localhost:${port}`);
     console.log(`   Database : ${mode === 'supabase' ? 'Supabase Postgres (DATABASE_URL)' : 'memori pg-mem (lokal/tes)'}`);
     console.log(`   Admin    : masuk lewat /login dengan akun admin terdaftar di database`);
   });
