@@ -367,7 +367,7 @@ router.post('/admin/settings/test-provider', async (req, res) => {
     const bal = await provider.balance();
     res.json({ ok: true, name: prof.name, isReseller: !!prof.is_reseller, tier: prof.tier, balance: Number(bal.balance), apiKeyHint: prof.api_key_hint || '' });
   } catch (e) {
-    res.status(502).json({ ok: false, error: { code: e.code || 'PROVIDER_ERROR', message: e.message } });
+    res.status(502).json({ ok: false, error: { code: e.code || 'PROVIDER_ERROR', message: e.message, status: e.status || null } });
   }
 });
 
