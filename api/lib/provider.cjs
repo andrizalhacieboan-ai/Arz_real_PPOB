@@ -54,8 +54,20 @@ async function call(method, path, { headers = {}, body, query } = {}) {
     throw perr('PROVIDER_UNREACHABLE', 'Tidak dapat terhubung ke provider: ' + (e.cause && e.cause.message ? e.cause.message : e.message));
   }
   let data = {};
-  try { data = await res.json(); } catch { /* respons bukan JSON */ }
+  const rawText = await res.text().catch(() => '');
+  try { data = rawText ? JSON.parse(rawText) : {}; } catch { /* respons bukan JSON */ }
   if (!res.ok) {
+    // Proteksi Cloudflare provider (challenge "Just a moment…") menyasar koneksi
+    // dari server/datacenter seperti Vercel — bukan masalah API key.
+    const cfChallenge = res.headers.get('cf-mitigated') === 'challenge'
+      || /just a moment|challenge-platform|cdn-cgi\/challenge|attention required/i.test(rawText);
+    if (cfChallenge) {
+      throw perr('PROVIDER_BLOCKED_CLOUDFLARE',
+        `Provider menolak koneksi dari server (HTTP ${res.status} — proteksi Cloudflare "Just a moment"). Ini BUKAN masalah API key. `
+        + 'Solusi: (1) buka dokumentasi/area member Atlantic-pedia lewat browser (yang lolos) dan cek apakah ada Base URL khusus API H2H — bila ada, isi di Admin → Pengaturan → "Base URL provider" lalu simpan & tes lagi; '
+        + '(2) hubungi CS Atlantic-pedia: minta path API /api/v1/reseller dikecualikan dari challenge Cloudflare untuk integrasi server (H2H), sebutkan bahwa responsnya 403 "Just a moment".',
+        { status: res.status });
+    }
     const msg = (data && (data.message || (data.error && (data.error.message || data.error)))) || `HTTP ${res.status}`;
     throw perr('PROVIDER_ERROR', String(msg), { status: res.status, providerData: data });
   }
