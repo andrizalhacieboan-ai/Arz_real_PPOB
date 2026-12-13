@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk atau Daftar · ArzPpob</title>
+  <meta name="theme-color" content="#0E2419">
+  <meta name="description" content="Arz Ppob — satu aplikasi untuk pulsa, paket data, token listrik, e-money, dan tagihan pascabayar.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="login">
+  <div class="auth">
+    <!-- Panel brand (desktop) -->
+    <aside class="auth-hero">
+      <span class="brand"><span class="brand-logo" data-ic="bolt"></span>ArzPpob</span>
+      <div class="auth-hero-body">
+        <h1>Satu aplikasi untuk <em>semua tagihan.</em></h1>
+        <p>Pulsa, paket data, token listrik, top up e-money, sampai tagihan pascabayar — selesai dalam hitungan detik, langsung dari saldo kamu.</p>
+        <ul class="hero-points">
+          <li><span data-ic="bolt"></span>Katalog &amp; harga langsung dari provider</li>
+          <li><span data-ic="clock"></span>Status pesanan dipantau otomatis</li>
+          <li><span data-ic="shield"></span>Sesi terenkripsi &amp; log aktivitas transparan</li>
+        </ul>
+        <div class="hero-mock">
+          <div class="row"><span>ArzPpob · Status pesanan</span><span data-ic="success" class="ic" style="width:16px;height:16px;color:#D8F27A"></span></div>
+          <div class="amt num">Diproses → Berhasil</div>
+          <div class="tx">
+            <span data-ic="plug"></span>
+            <span><b>Token Listrik PLN</b><span>Serial number masuk otomatis saat sukses</span></span>
+          </div>
+        </div>
+      </div>
+      <footer>© 2026 Arz Ppob · BY ANDRI STORE</footer>
+    </aside>
+
+    <!-- Panel form -->
+    <main class="auth-panel">
+      <div class="auth-box">
+        <span class="brand brand--mobile"><span class="brand-logo" data-ic="bolt"></span>ArzPpob</span>
+
+        <div class="authtabs" role="tablist">
+          <button class="authtab active" data-tab="login" role="tab">Masuk</button>
+          <button class="authtab" data-tab="register" role="tab">Daftar</button>
+        </div>
+
+        <!-- ===== Form masuk ===== -->
+        <form id="form-login" class="authform" novalidate>
+          <h1>Selamat datang kembali</h1>
+          <p class="lead">Masuk untuk melanjutkan transaksi kamu.</p>
+
+          <div class="field" data-f="email">
+            <label for="l-email">Email</label>
+            <div class="control"><span class="ic" data-ic="mail" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="l-email" type="email" placeholder="nama@gmail.com" autocomplete="email">
+            </div>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="field" data-f="password">
+            <label for="l-password">Kata sandi</label>
+            <div class="control"><span class="ic" data-ic="lock" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="l-password" type="password" placeholder="Kata sandi kamu" autocomplete="current-password">
+              <button type="button" class="eye" data-eye="#l-password" aria-label="Tampilkan kata sandi"><span class="ic" data-ic="eye"></span></button>
+            </div>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="row-between">
+            <label class="checkline"><input type="checkbox" id="l-remember" checked><span class="box"><span class="ic" data-ic="check"></span></span>Ingat saya</label>
+            <a href="/help" class="link">Lupa kata sandi?</a>
+          </div>
+
+          <button class="btn btn-accent btn-lg" type="submit" id="btn-login">Masuk</button>
+        </form>
+
+        <!-- ===== Form daftar ===== -->
+        <form id="form-register" class="authform" hidden novalidate>
+          <h1>Buat akun baru</h1>
+          <p class="lead">Gratis, 2 menit selesai. Verifikasi tanpa upload dokumen.</p>
+
+          <div class="field" data-f="name">
+            <label for="r-name">Nama lengkap</label>
+            <div class="control"><span class="ic" data-ic="user" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="r-name" type="text" placeholder="Contoh: Andi Wijaya" autocomplete="name">
+            </div>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="field" data-f="email">
+            <label for="r-email">Email</label>
+            <div class="control"><span class="ic" data-ic="mail" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="r-email" type="email" placeholder="nama@gmail.com" autocomplete="email">
+            </div>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="field" data-f="password">
+            <label for="r-password">Kata sandi</label>
+            <div class="control"><span class="ic" data-ic="lock" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="r-password" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password">
+              <button type="button" class="eye" data-eye="#r-password" aria-label="Tampilkan kata sandi"><span class="ic" data-ic="eye"></span></button>
+            </div>
+            <ul class="pw-rules" id="pw-rules">
+              <li data-rule="length"><span class="ic" data-ic="check"></span>Minimal 8 karakter</li>
+              <li data-rule="letter"><span class="ic" data-ic="check"></span>Ada huruf</li>
+              <li data-rule="digit"><span class="ic" data-ic="check"></span>Ada angka</li>
+              <li data-rule="symbol"><span class="ic" data-ic="check"></span>Ada simbol unik (!@#$…)</li>
+            </ul>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="field" data-f="confirm">
+            <label for="r-confirm">Ulangi kata sandi</label>
+            <div class="control"><span class="ic" data-ic="lock" style="width:18px;height:18px;color:#6E6E64"></span>
+              <input id="r-confirm" type="password" placeholder="Ketik ulang kata sandi" autocomplete="new-password">
+              <button type="button" class="eye" data-eye="#r-confirm" aria-label="Tampilkan kata sandi"><span class="ic" data-ic="eye"></span></button>
+            </div>
+            <p class="hint" id="confirm-hint">Ketik ulang sama persis dengan kata sandi di atas.</p>
+            <p class="field-err"></p>
+          </div>
+
+          <div class="field" data-f="agree">
+            <label class="checkline">
+              <input type="checkbox" id="r-agree">
+              <span class="box"><span class="ic" data-ic="check"></span></span>
+              <span>Saya setuju pada <a href="/terms" target="_blank">Syarat &amp; Ketentuan</a> dan <a href="/privacy" target="_blank">Kebijakan Privasi</a> ArzPpob.</span>
+            </label>
+            <p class="field-err"></p>
+          </div>
+
+          <button class="btn btn-accent btn-lg" type="submit" id="btn-register">Buat Akun</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

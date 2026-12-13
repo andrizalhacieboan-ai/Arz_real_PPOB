@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riwayat · ArzPpob</title>
+  <meta name="theme-color" content="#0A1812">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="history">
+  <div class="app">
+    <header class="pagehead">
+      <div class="pagehead-row">
+        <div>
+          <h1>Riwayat Transaksi</h1>
+          <p class="sub">Status live</p>
+        </div>
+        <button class="iconbtn" id="btn-refresh" aria-label="Muat ulang"><span class="ic" data-ic="refresh"></span></button>
+      </div>
+      <div class="seg" id="seg" role="tablist">
+        <button class="segbtn active" data-seg="all" role="tab">Semua</button>
+        <button class="segbtn" data-seg="processing" role="tab"><span class="ic" data-ic="clock"></span>Diproses</button>
+        <button class="segbtn" data-seg="success" role="tab"><span class="ic" data-ic="success"></span>Berhasil</button>
+        <button class="segbtn" data-seg="failed" role="tab"><span class="ic" data-ic="warning"></span>Gagal</button>
+      </div>
+      <div class="search">
+        <span class="ic" data-ic="search"></span>
+        <input id="q" placeholder="Cari produk, nomor tujuan, atau ref ID" autocomplete="off">
+      </div>
+    </header>
+
+    <main class="content">
+      <p class="history-count" id="count">Memuat…</p>
+      <div class="list" id="list">
+        <div class="sk" style="height:68px"></div>
+        <div class="sk" style="height:68px"></div>
+        <div class="sk" style="height:68px"></div>
+      </div>
+    </main>
+
+    <nav class="dock" id="dock"></nav>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/history.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akun Saya · ArzPpob</title>
+  <meta name="theme-color" content="#0E2419">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="profile">
+  <div class="app">
+    <header class="profile-head">
+      <div class="profile-card">
+        <span class="avatar avatar-lg" id="p-avatar">…</span>
+        <div>
+          <h1 id="p-name">…</h1>
+          <p class="mail" id="p-email">…</p>
+          <span class="badge verified" id="p-verified"><span class="ic" data-ic="check" style="width:11px;height:11px"></span>Terverifikasi</span>
+        </div>
+      </div>
+      <div class="profile-stats">
+        <div class="pstat"><span class="lbl">SALDO</span><b class="num" id="p-saldo">…</b></div>
+        <div class="pstat"><span class="lbl">POIN</span><b class="num" id="p-poin">…</b></div>
+        <div class="pstat"><span class="lbl">TRANSAKSI</span><b class="num" id="p-trx">…</b></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Informasi pribadi -->
+      <section class="card">
+        <h2><span class="ic" data-ic="user"></span>Informasi pribadi</h2>
+        <form id="form-profile" novalidate>
+          <div class="field" data-f="name">
+            <label for="pf-name">Nama lengkap</label>
+            <div class="control"><input id="pf-name" type="text"></div>
+            <p class="field-err"></p>
+          </div>
+          <div class="field">
+            <label for="pf-email">Email</label>
+            <div class="control"><input id="pf-email" type="email" disabled style="color:#6E6E64"></div>
+            <p class="hint">Email tidak dapat diubah karena dipakai untuk masuk.</p>
+          </div>
+          <div class="field" data-f="phone">
+            <label for="pf-phone">Nomor HP</label>
+            <div class="control"><input id="pf-phone" type="tel" placeholder="Contoh: 0812 3456 7890"></div>
+            <p class="field-err"></p>
+          </div>
+          <div class="field" data-f="birthdate">
+            <label for="pf-birth">Tanggal lahir</label>
+            <div class="control"><input id="pf-birth" type="date"></div>
+            <p class="field-err"></p>
+          </div>
+          <div class="field" data-f="gender">
+            <label>Jenis kelamin</label>
+            <div class="gender-seg" id="pf-gender">
+              <button type="button" data-g="L">Laki-laki</button>
+              <button type="button" data-g="P">Perempuan</button>
+            </div>
+            <p class="field-err"></p>
+          </div>
+          <div class="field" data-f="address">
+            <label for="pf-address">Alamat</label>
+            <div class="control" style="height:auto;padding:12px 14px">
+              <textarea id="pf-address" rows="2" placeholder="Alamat domisili lengkap"></textarea>
+            </div>
+            <p class="field-err"></p>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit" id="btn-save-profile">Simpan Perubahan</button>
+        </form>
+      </section>
+
+      <!-- Keamanan akun -->
+      <section class="card">
+        <h2><span class="ic" data-ic="shield"></span>Keamanan akun</h2>
+        <button class="setrow" id="row-password">
+          <span class="setrow-ic tint-blue"><span class="ic" data-ic="lock"></span></span>
+          <span class="set-mid"><h4>Ganti kata sandi</h4><p id="pw-changed" class="muted tiny">Terakhir diubah tidak diketahui</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </button>
+        <div id="form-password" hidden style="padding: 4px 2px 6px">
+          <div class="field" data-f="current">
+            <label for="pw-current">Kata sandi saat ini</label>
+            <div class="control"><input id="pw-current" type="password" autocomplete="current-password"></div>
+            <p class="field-err"></p>
+          </div>
+          <div class="field" data-f="next">
+            <label for="pw-next">Kata sandi baru</label>
+            <div class="control"><input id="pw-next" type="password" autocomplete="new-password"></div>
+            <p class="hint">Minimal 8 karakter dengan huruf, angka, dan satu simbol.</p>
+            <p class="field-err"></p>
+          </div>
+          <div class="field" data-f="confirm">
+            <label for="pw-confirm">Ulangi kata sandi baru</label>
+            <div class="control"><input id="pw-confirm" type="password" autocomplete="new-password"></div>
+            <p class="field-err"></p>
+          </div>
+          <div class="flexrow">
+            <button class="btn btn-primary" id="btn-change-pw" style="flex:1">Simpan Kata Sandi</button>
+            <button class="btn btn-outline" data-close-pw>Batal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Aktivitas -->
+      <section class="card">
+        <h2><span class="ic" data-ic="clock"></span>Aktivitas</h2>
+        <div id="act-list">
+          <div class="sk" style="height:52px"></div>
+        </div>
+        <button class="link mt8" id="btn-more-act" hidden>Tampilkan semua aktivitas</button>
+      </section>
+
+      <!-- Perangkat -->
+      <section class="card">
+        <h2><span class="ic" data-ic="laptop"></span>Perangkat</h2>
+        <div id="dev-list">
+          <div class="sk" style="height:52px"></div>
+        </div>
+      </section>
+
+      <!-- Lainnya -->
+      <section class="card">
+        <h2><span class="ic" data-ic="info"></span>Bantuan &amp; kebijakan</h2>
+        <button class="setrow" id="go-admin" hidden>
+          <span class="setrow-ic tint-orange"><span class="ic" data-ic="shield"></span></span>
+          <span class="set-mid"><h4>Dashboard Admin</h4><p class="muted tiny">Kelola pengguna, pesanan, deposit &amp; pengaturan</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </button>
+        <a class="setrow" href="/terms">
+          <span class="setrow-ic tint-ink"><span class="ic" data-ic="doc"></span></span>
+          <span class="set-mid"><h4>Syarat &amp; Ketentuan</h4><p class="muted tiny">Aturan penggunaan layanan ArzPpob</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </a>
+        <a class="setrow" href="/help">
+          <span class="setrow-ic tint-blue"><span class="ic" data-ic="headset"></span></span>
+          <span class="set-mid"><h4>Pusat Bantuan</h4><p class="muted tiny">FAQ dan cara menghubungi dukungan</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </a>
+        <a class="setrow" href="/privacy">
+          <span class="setrow-ic tint-orange"><span class="ic" data-ic="shield"></span></span>
+          <span class="set-mid"><h4>Kebijakan Privasi</h4><p class="muted tiny">Bagaimana kami melindungi data kamu</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </a>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic" data-ic="warning"></span>Sesi</h2>
+        <button class="setrow" id="row-logout">
+          <span class="setrow-ic tint-ink"><span class="ic" data-ic="logout"></span></span>
+          <span class="set-mid"><h4>Keluar dari akun</h4><p class="muted tiny">Akhiri sesi di perangkat ini</p></span>
+          <span class="chev"><span class="ic" data-ic="chevronRight"></span></span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="dock" id="dock"></nav>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

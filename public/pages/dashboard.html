@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda · ArzPpob</title>
+  <meta name="theme-color" content="#0A1812">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="dashboard">
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="hero-date" id="hero-date">—</p>
+          <p class="hero-hi"><span id="hero-greet">Selamat datang</span>,</p>
+          <h1 class="hero-name" id="hero-name">…</h1>
+        </div>
+        <div class="hero-actions">
+          <button class="iconbtn" id="btn-notif" aria-label="Pengumuman"><span class="ic" data-ic="bell"></span></button>
+          <button class="avatar" id="btn-avatar" aria-label="Akun">…</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="balance-card">
+      <div class="bc-top">
+        <span class="bc-chip"><i></i>ARZ PPOB</span>
+        <span class="bc-poin"><span class="ic" data-ic="star"></span><b class="num" id="poin">—</b>&nbsp;poin</span>
+      </div>
+      <p class="bc-label">Saldo aktif</p>
+      <p class="bc-amount num" id="saldo">…</p>
+      <div class="bc-actions">
+        <button class="btn-mini btn-mini-accent" data-go="/deposit"><span class="ic" data-ic="plus"></span>Isi Saldo</button>
+        <button class="btn-mini" data-go="/history"><span class="ic" data-ic="history"></span>Riwayat</button>
+        <button class="btn-mini" data-go="/profile"><span class="ic" data-ic="user"></span>Akun</button>
+      </div>
+    </div>
+
+    <main class="content">
+      <section class="section">
+        <div class="sec-head"><h2>Top up &amp; tagihan</h2></div>
+        <div class="searchbar">
+          <span class="ic" data-ic="search"></span>
+          <input id="q" type="search" placeholder="Cari produk, brand, atau kode…" autocomplete="off">
+        </div>
+        <div class="chips" id="cat-chips"></div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head">
+          <h2 id="list-title">Produk</h2>
+          <button class="link" id="btn-reload"><span class="ic" data-ic="refresh" style="width:13px;height:13px"></span>Muat ulang</button>
+        </div>
+        <div class="list" id="products">
+          <div class="sk" style="height:64px"></div>
+          <div class="sk" style="height:64px"></div>
+          <div class="sk" style="height:64px"></div>
+        </div>
+        <p class="empty" id="empty" hidden>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+        <button class="btn btn-outline btn-lg" id="btn-more" hidden>Muat lebih banyak</button>
+      </section>
+
+      <section class="section">
+        <div class="sec-head"><h2>Info &amp; promo</h2></div>
+        <div class="promos">
+          <div class="promo-card orange">
+            <span class="tag">REALTIME</span>
+            <span class="go">Harga langsung dari provider <span class="ic" data-ic="chevronRight"></span></span>
+            <span class="bigbolt ic" data-ic="bolt"></span>
+          </div>
+          <div class="promo-card blue">
+            <span class="tag">DEPOSIT</span>
+            <span class="go">Verifikasi cepat oleh admin <span class="ic" data-ic="chevronRight"></span></span>
+            <span class="bigbolt ic" data-ic="wallet"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head"><h2>Pengumuman</h2></div>
+        <div class="news" id="news">
+          <div class="sk" style="height:72px"></div>
+        </div>
+      </section>
+
+      <p class="foot">2026 Arz PPOB • Dilindungi Hak Cipta UUD</p>
+    </main>
+    <nav class="dock" id="dock"></nav>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

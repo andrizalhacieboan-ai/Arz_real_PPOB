@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isi Saldo · ArzPpob</title>
+  <meta name="theme-color" content="#0E2419">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body data-page="deposit">
+  <div class="app">
+    <header class="pagehead">
+      <div class="pagehead-row">
+        <div>
+          <h1>Isi Saldo</h1>
+          <p class="sub">Tambah saldo untuk bertransaksi tanpa henti</p>
+        </div>
+        <span class="saldo-pill"><span class="ic" data-ic="wallet"></span>Saldo&nbsp;<b id="saldo-pill">…</b></span>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card">
+        <h2><span class="ic" data-ic="star"></span>Pilih nominal</h2>
+        <div class="amount-grid" id="presets"></div>
+        <div class="field mt14" data-f="amount">
+          <label for="custom-amount">Atau ketik nominal lain</label>
+          <div class="control prefix">Rp
+            <input id="custom-amount" inputmode="numeric" placeholder="Contoh: 75.000" autocomplete="off">
+          </div>
+          <p class="hint">Minimal Rp 10.000 · Maksimal Rp 10.000.000 · kelipatan bebas</p>
+          <p class="field-err"></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic" data-ic="bank"></span>Metode pembayaran</h2>
+        <div class="method-list" id="methods"></div>
+      </section>
+
+      <section class="card">
+        <h2><span class="ic" data-ic="doc"></span>Ringkasan</h2>
+        <div class="summary-rows">
+          <div class="sr-row"><span>Nominal dipilih</span><b class="num" id="sum-amount">—</b></div>
+          <div class="sr-row"><span>Biaya admin</span><b class="num">Gratis</b></div>
+          <div class="sr-row"><span>Kode unik</span><b class="num">otomatis saat dibuat</b></div>
+          <div class="sr-row total"><span>Total transfer</span><b class="num" id="sum-total">—</b></div>
+        </div>
+        <button class="btn btn-accent btn-lg" id="btn-create">Buat Permintaan Deposit</button>
+        <p class="hint">Total transfer = nominal + kode unik. Kode unik membuat setiap permintaan unik, sehingga dana masuk bisa diverifikasi otomatis.</p>
+      </section>
+
+      <section class="section">
+        <div class="sec-head"><h2>Riwayat deposit</h2></div>
+        <div class="list" id="dep-list">
+          <div class="sk" style="height:64px"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="dock" id="dock"></nav>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/deposit.js"></script>
+</body>
+</html>
